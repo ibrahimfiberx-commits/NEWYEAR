@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>معايدة الكريسماس ورأس السنة 🎄✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="christmas-aurora" aria-hidden="true"></div>
+  <canvas id="fx-canvas"></canvas>
+
+  <div class="lights-garland" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+  </div>
+
+  <header class="top-controls">
+    <button id="music-toggle" class="icon-btn pulse-glow" title="تشغيل / إيقاف موسيقى الكريسماس" aria-label="الموسيقى">🎵</button>
+    <button id="fireworks-btn" class="icon-btn" title="إطلاق ألعاب نارية احتفالية" aria-label="ألعاب نارية">🎆</button>
+    <button id="theme-toggle" class="icon-btn" title="تبديل المظهر الليلي / النهاري" aria-label="المظهر">☀️</button>
+  </header>
+
+  <main class="container">
+    <section id="envelope-screen" class="envelope-wrapper">
+      <div class="envelope-card" id="open-envelope-btn" role="button" tabindex="0">
+        <div class="envelope-shimmer"></div>
+        <div class="envelope-flap"></div>
+        <div class="wax-seal">🎄</div>
+        <div class="envelope-text">
+          <p class="badge-pill">✨ بطاقة معايدة خاصة ومميزة ✨</p>
+          <h1 id="envelope-recipient">إلى من يملأون الحياة بهجة</h1>
+          <p class="tap-hint">اضغط على الختم الذهبي لفتح بطاقتك مع الموسيقى 🎁🎶</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="greeting-card" class="card hidden">
+      <div class="card-glow-border" aria-hidden="true"></div>
+
+      <div class="card-header">
+        <span class="festive-icons">❄️ 🎄 ⭐ 🦌 ❄️</span>
+        <h2 id="card-title">ميلاد مجيد وعام سعيد!</h2>
+        <p id="recipient-display" class="recipient-name">أهلاً بكِ / بكَ</p>
+      </div>
+
+      <div id="category-tabs" class="tabs" role="tablist">
+        <button class="tab-btn active" data-category="general">✨ معايدة دافئة</button>
+        <button class="tab-btn" data-category="friends">🎄 لأصدقائي الأعزاء</button>
+        <button class="tab-btn" data-category="students">🎓 لطلابي المتميزين</button>
+      </div>
+
+      <div class="message-box">
+        <p id="greeting-message"></p>
+        <div class="signature-box">
+          <span>بكل محبة وتقدير،</span>
+          <strong id="sender-display">مع أطيب الأمنيات ❤️</strong>
+        </div>
+      </div>
+
+      <div class="wishes-section">
+        <h3>🌟 المس كرات الزينة لسماع نغمتها واكتشاف أمنيتي لك 🌟</h3>
+        <div class="ornaments-row">
+          <button class="ornament" data-note="523.25" data-color="#ef4444" data-wish="عام مليء بالإنجازات الباهرة والتفوق المستمر في كل خطوة تخطوها! 🚀">🔴</button>
+          <button class="ornament" data-note="587.33" data-color="#facc15" data-wish="سعادة تغمر قلبك، وراحة بال، وأيام دافئة برفقة من تحب! 💛">🟡</button>
+          <button class="ornament" data-note="659.25" data-color="#22c55e" data-wish="صحة وعافية دائمة، وطاقة إيجابية تحقق بها أجمل أحلامك! 🌿">🟢</button>
+          <button class="ornament" data-note="783.99" data-color="#38bdf8" data-wish="فرص جديدة وأبواب خير تُفتح أمامك في العام الجديد! ✨">🔵</button>
+          <button class="ornament" data-note="880.00" data-color="#e879f9" data-wish="نجاحات تفتخر بها، وابتسامة لا تفارق وجهك طوال العام! 🎁">🟣</button>
+        </div>
+        <p id="wish-result" class="wish-output">اضغط على أي كرة ملونة أعلاه ✨</p>
+        <button id="celebrate-more-btn" class="celebrate-mini-btn">🎆 أطلق ألعاباً نارية احتفالية!</button>
+      </div>
+
+      <div id="creator-tools" class="creator-section">
+        <div class="creator-banner">
+          <span>🛠️ <strong>لوحة المُرسِل:</strong> هذه الأدوات تظهر لك أنت فقط ولن تظهر للمستلم عند فتح رابطه.</span>
+        </div>
+
+        <div class="customizer">
+          <h4>🔗 إنشاء روابط مخصصة لأكثر من شخص</h4>
+
+          <div class="input-group" style="margin-bottom: 0.8rem;">
+            <label for="input-sender">اسمك (توقيعك الثابت على جميع البطاقات):</label>
+            <input type="text" id="input-sender" placeholder="مثال: د. أحمد / أستاذك..." />
+          </div>
+
+          <div class="form-grid">
+            <div class="input-group">
+              <label for="input-recipient">اسم المستلم (شخص أو مجموعة):</label>
+              <input type="text" id="input-recipient" placeholder="مثال: صديقي علي / طلاب المرحلة الثانية" />
+            </div>
+            <div class="input-group">
+              <label for="input-category">نوع الرسالة:</label>
+              <select id="input-category">
+                <option value="friends">🎄 لأصدقائي الأعزاء</option>
+                <option value="students">🎓 لطلابي المتميزين</option>
+                <option value="general">✨ معايدة دافئة عامة</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="input-group" style="margin-bottom: 0.9rem;">
+            <label for="input-custom-note">رسالة خاصة إضافية لهذا الشخص فقط (اختياري — تطيل الرابط):</label>
+            <input type="text" id="input-custom-note" placeholder="مثال: فخور جداً بتفوقك هذا الفصل، كل التوفيق لك!" />
+          </div>
+
+          <div class="customizer-actions">
+            <button id="add-recipient-btn" class="btn primary-btn">➕ إضافة للقائمة وتوليد رابط</button>
+            <button id="preview-btn" class="btn outline-btn">👁️ معاينة البطاقة</button>
+          </div>
+
+          <p id="status-toast" class="toast-msg" aria-live="polite"></p>
+
+          <div id="links-list-container" class="links-list-wrapper hidden">
+            <div class="list-header">
+              <h5>📋 قائمة الروابط الجاهزة للإرسال (<span id="links-count">0</span>)</h5>
+              <button id="copy-all-btn" class="btn-small">📑 نسخ الكل</button>
+            </div>
+            <div id="links-list" class="links-items"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
